@@ -9,5 +9,5 @@
          job_id: 10
          controller_host: https://192.168.122.214
          controller_username: admin
-         controller_password: "{{ aap_password }}"
+         controller_password: redhat
          validate_certs: false
