@@ -4,7 +4,10 @@
   gather_facts: false
 
   tasks:
-    - name: Wait for job
-      ansible.controller.job_wait:
-        job_id: 10
-      register: job_result
+     - name: Wait for job
+       ansible.controller.job_wait:
+         job_id: 10
+         controller_host: https://192.168.122.214
+         controller_username: admin
+         controller_password: "{{ aap_password }}"
+         validate_certs: false
