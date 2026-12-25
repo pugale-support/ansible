@@ -6,5 +6,5 @@
   tasks:
     - name: Wait for job
       ansible.controller.job_wait:
-        job_id: 8
+        job_id: 10
       register: job_result
