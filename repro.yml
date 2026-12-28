@@ -6,18 +6,18 @@
       ansible.controller.inventory:
         name: "The Inventory"
         organization: "Tenant-1"
-        controller_host: "{{ controller_host }}"
-        controller_username: "{{ controller_username }}"
-        controller_password: "{{ controller_password }}"
+        controller_host: 192.168.122.2
+        controller_username: admin
+        controller_password: redhat
         validate_certs: false
 
     - name: Create inventory in Tenant-2 organization
       ansible.controller.inventory:
         name: "The Inventory"
         organization: "Tenant-2"
-        controller_host: "{{ controller_host }}"
-        controller_username: "{{ controller_username }}"
-        controller_password: "{{ controller_password }}"
+        controller_host: 192.168.122.2
+        controller_username: admin
+        controller_password: redhat
         validate_certs: false
 
     - name: Create constructed inventory in Tenant-1
@@ -27,7 +27,7 @@
         kind: constructed
         input_inventories:
           - "The Inventory"
-        controller_host: "{{ controller_host }}"
-        controller_username: "{{ controller_username }}"
-        controller_password: "{{ controller_password }}"
+        controller_host: 192.168.122.2
+        controller_username: admin
+        controller_password: redhat
         validate_certs: false
