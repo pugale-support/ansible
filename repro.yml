@@ -1,0 +1,33 @@
+- name: Create constructed inventory with duplicate source inventory names across orgs
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Create inventory in Tenant-1 organization
+      ansible.controller.inventory:
+        name: "The Inventory"
+        organization: "Tenant-1"
+        controller_host: "{{ controller_host }}"
+        controller_username: "{{ controller_username }}"
+        controller_password: "{{ controller_password }}"
+        validate_certs: false
+
+    - name: Create inventory in Tenant-2 organization
+      ansible.controller.inventory:
+        name: "The Inventory"
+        organization: "Tenant-2"
+        controller_host: "{{ controller_host }}"
+        controller_username: "{{ controller_username }}"
+        controller_password: "{{ controller_password }}"
+        validate_certs: false
+
+    - name: Create constructed inventory in Tenant-1
+      ansible.controller.inventory:
+        name: "Constructed Inventory 1"
+        organization: "Tenant-1"
+        kind: constructed
+        input_inventories:
+          - "The Inventory"
+        controller_host: "{{ controller_host }}"
+        controller_username: "{{ controller_username }}"
+        controller_password: "{{ controller_password }}"
+        validate_certs: false
